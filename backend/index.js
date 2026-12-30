@@ -15,6 +15,14 @@ const app = express();
 app.use(cors());
 app.use(express.json())
 
+// Backend health check
+app.get("/", (req, res) => {
+    res.status(200).json({
+        success: true,
+        message: "MERN Shopify Backend is running!"
+    });
+});
+
 // har request sy phly db connect hny ka intezr kro
 app.use(async (req, res, next) => {
     try {
